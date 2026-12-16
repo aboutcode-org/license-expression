@@ -479,8 +479,8 @@ class Licensing(boolean.BooleanAlgebra):
         ``expression``. Check that the ``expression`` syntax is valid and
         raise an ExpressionError or an ExpressionParseError on errors.
 
-        Return None for empty expressions. ``expression`` is either a string or
-        a LicenseExpression object. If ``expression`` is a LicenseExpression it
+        Return None for empty expressions. ``expression`` can be a string,
+        UTF-8 bytes, or a LicenseExpression object. A LicenseExpression
         is returned as-is.
 
         Symbols are always recognized from known Licensing symbols if `symbols`
@@ -520,10 +520,9 @@ class Licensing(boolean.BooleanAlgebra):
 
         if isinstance(expression, bytes):
             try:
-                expression = str(expression)
-            except:
-                ext = type(expression)
-                raise ExpressionError(f"expression must be a string and not: {ext!r}")
+                expression = expression.decode("utf-8")
+            except UnicodeDecodeError as e:
+                raise ExpressionError("expression must contain valid UTF-8") from e
 
         if not isinstance(expression, str):
             ext = type(expression)
