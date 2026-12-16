@@ -540,6 +540,16 @@ class LicensingParseTest(TestCase):
             }
             assert _parse_error_as_dict(pe) == expected
 
+    def test_parse_utf8_bytes_like_text(self):
+        licensing = Licensing()
+        expression = "MIT OR Apache-2.0"
+        assert licensing.parse(expression.encode("utf-8")) == licensing.parse(expression)
+        assert licensing.parse(b"") is None
+
+    def test_parse_invalid_utf8_raises_expression_error(self):
+        with self.assertRaises(ExpressionError):
+            Licensing().parse(b"MIT \xff")
+
     def test_parse_errors_catch_invalid_non_unicode_byte_strings_on_python3(self):
         py2 = sys.version_info[0] == 2
         py3 = sys.version_info[0] == 3
