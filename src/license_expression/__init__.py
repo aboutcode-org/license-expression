@@ -806,6 +806,12 @@ class Licensing(boolean.BooleanAlgebra):
 
         # Check `expression` type and syntax
         try:
+            if isinstance(expression, bytes):
+                try:
+                    expression = expression.decode("utf-8")
+                except UnicodeDecodeError as e:
+                    raise ExpressionError("expression must contain valid UTF-8") from e
+                expression_info.original_expression = expression
             parsed_expression = self.parse(expression, strict=strict)
         except ExpressionParseError as e:
             expression_info.errors.append(str(e))
