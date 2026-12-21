@@ -540,6 +540,18 @@ class LicensingParseTest(TestCase):
             }
             assert _parse_error_as_dict(pe) == expected
 
+    def test_validate_utf8_bytes_like_text(self):
+        licensing = Licensing()
+        expression = "MIT OR GPL"
+        info = licensing.validate(expression.encode("utf-8"))
+        assert info.original_expression == expression
+        assert info.normalized_expression == licensing.validate(expression).normalized_expression
+
+    def test_validate_invalid_utf8_reports_error(self):
+        info = Licensing().validate(b"MIT \xff")
+        assert info.errors
+        assert "valid UTF-8" in info.errors[0]
+
     def test_parse_utf8_bytes_like_text(self):
         licensing = Licensing()
         expression = "MIT OR Apache-2.0"
