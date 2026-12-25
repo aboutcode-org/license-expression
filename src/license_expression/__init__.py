@@ -321,6 +321,8 @@ class Licensing(boolean.BooleanAlgebra):
         """
         ex1 = self._parse_and_simplify(expression1, **kwargs)
         ex2 = self._parse_and_simplify(expression2, **kwargs)
+        if ex1 is None or ex2 is None:
+            return False
         return ex2 in ex1
 
     def _parse_and_simplify(self, expression, **kwargs):
@@ -729,6 +731,8 @@ class Licensing(boolean.BooleanAlgebra):
 
         """
         exp = self.parse(expression)
+        if exp is None:
+            return None
         expressions = []
         for arg in exp.args:
             if isinstance(
