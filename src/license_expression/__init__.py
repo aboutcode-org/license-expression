@@ -817,6 +817,12 @@ class Licensing(boolean.BooleanAlgebra):
             expression_info.invalid_symbols.append(str(expression))
             return expression_info
 
+        # parse() returns None for empty expressions (None, "" or whitespace).
+        # There is nothing to normalize, so leave normalized_expression unset
+        # instead of turning None into the string "None".
+        if parsed_expression is None:
+            return expression_info
+
         # Check `expression` keys (validate)
         try:
             self.validate_license_keys(expression)
