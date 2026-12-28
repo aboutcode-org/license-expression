@@ -189,7 +189,7 @@ without changing the order and without consider license choices as simplifiable:
     >>> parsed2 = licensing.parse(expression2)
     >>> str(parsed2)
     'GPL-2.0 OR (mit AND LGPL 2.1) OR BSD OR GPL-2.0 OR (mit AND LGPL 2.1)'
-    >>> assert str(parsed2.simplify()) == 'BSD OR GPL-2.0 OR (LGPL 2.1 AND mit)'
+    >>> assert str(licensing.dedup(parsed2)) == 'GPL-2.0 OR (mit AND LGPL 2.1) OR BSD'
 
 Expression can be simplified, treating them as boolean expressions::
 
