@@ -25,8 +25,8 @@ SPDX and SBOM in general) as a way to express licensing precisely.
 simplify and normalize these license expressions (such as SPDX license expressions)
 using boolean logic like in: `GPL-2.0-or-later WITH Classpath-exception-2.0 AND MIT`.
 
-It includes the license keys from SPDX https://spdx.org/licenses/ (version 3.26)
-and ScanCode LicenseDB (from scancode-toolkit version 32.3.1, last published on 2025-01-10).
+It includes the license keys from SPDX https://spdx.org/licenses/ (version 3.29)
+and ScanCode LicenseDB (index of 2026-11-23, from scancode-toolkit version 33.0.0rc1).
 See https://scancode-licensedb.aboutcode.org/ to get started quickly.
 
 ``license-expression`` is both powerful and simple to use and is a used as the
@@ -100,7 +100,7 @@ expressions.
 Using boolean logic, license expressions can be tested for equality, containment,
 equivalence and can be normalized or simplified.
 
-It also bundles the SPDX License list (3.26 as of now) and the ScanCode license
+It also bundles the SPDX License list (3.29 as of now) and the ScanCode license
 DB (based on latest ScanCode) to easily parse and validate expressions using
 the license symbols.
 

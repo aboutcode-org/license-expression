@@ -9,6 +9,11 @@ This is a minor bugfix release:
 - Fix validate() to properly report errors for invalid expressions with
   trailing operators (e.g. "GPL-3.0-or-later AND").
 
+- Update license list to latest ScanCode and SPDX 3.29. This also fixes the
+  validation of ``MPL-2.0-no-copyleft-exception``, which is a license and not
+  a license exception.
+  https://github.com/aboutcode-org/license-expression/issues/118
+
 v30.4.4 - 2025-01-10
 --------------------
 

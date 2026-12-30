@@ -46,6 +46,7 @@ from license_expression import build_licensing
 from license_expression import build_spdx_licensing
 from license_expression import combine_expressions
 from license_expression import get_license_index
+from license_expression import get_spdx_licensing
 
 
 def _parse_error_as_dict(pe):
@@ -2625,6 +2626,13 @@ class UtilTest(TestCase):
             expected = json.load(f)
         result = get_license_index()
         assert result == expected
+
+    def test_vendored_index_has_mpl_no_copyleft_exception_as_license(self):
+        # This is a license, even if its key ends with "exception"
+        expression = "MPL-2.0-no-copyleft-exception AND GPL-3.0-only"
+        result = get_spdx_licensing().validate(expression)
+        assert result.errors == []
+        assert result.normalized_expression == expression
 
 
 class CombineExpressionTest(TestCase):
